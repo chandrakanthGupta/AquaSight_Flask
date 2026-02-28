@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result - AquaSight AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/guide">Water Quality Guide</a> |
+    <a href="/contaminants">Contaminants Info</a>
+    <a href="/about_water">About Water</a>
+</nav>
+<hr>
+
+<h1>Water Analysis Result</h1>
+
+<h2>Hybrid Risk Score: {{ risk }}%</h2>
+<h3>Status: {{ status }}</h3>
+
+<p>ML Unsafe Risk: {{ ml }}%</p>
+<p>WQI Score: {{ wqi }}</p>
+
+<hr>
+
+<h2>Risk Visualization</h2>
+<canvas id="riskChart" width="400" height="200"></canvas>
+
+<hr>
+
+<h2>Parameter Overview</h2>
+<canvas id="paramChart" width="400" height="200"></canvas>
+
+<script type="application/json" id="chart-data">{{ {"risk": risk, "ml": ml, "wqi": wqi}|tojson }}</script>
+<script>
+    const chartData = JSON.parse(document.getElementById('chart-data').textContent);
+
+    // Hybrid Risk Chart
+    const riskCtx = document.getElementById('riskChart').getContext('2d');
+    new Chart(riskCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Hybrid Risk'],
+            datasets: [{
+                label: 'Risk %',
+                data: [chartData.risk],
+                backgroundColor: ['red']
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+
+    // Parameter Chart
+    const paramCtx = document.getElementById('paramChart').getContext('2d');
+    new Chart(paramCtx, {
+        type: 'bar',
+        data: {
+            labels: ['ML Risk', 'WQI Score'],
+            datasets: [{
+                label: 'Comparison',
+                data: [chartData.ml, chartData.wqi],
+                backgroundColor: ['orange', 'green']
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

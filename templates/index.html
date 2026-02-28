@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AquaSight AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a> |
+        <a href="/guide">Water Quality Guide</a> |
+        <a href="/contaminants">Contaminants Info</a>
+        <a href="/about_water">About Water</a>
+    </nav>
+    <hr>
+
+<h1>AquaSight AI - Water Quality Detector</h1>
+
+<form action="/predict" method="POST">
+    <label>pH:</label>
+    <input type="number" step="0.01" name="ph" required>
+
+    <label>Solids:</label>
+    <input type="number" step="0.01" name="solids" required>
+
+    <label>Turbidity:</label>
+    <input type="number" step="0.01" name="turbidity" required>
+
+    <label>Conductivity:</label>
+    <input type="number" step="0.01" name="conductivity" required>
+
+    <label>Organic Carbon:</label>
+    <input type="number" step="0.01" name="organic" required>
+
+    <button type="submit">Analyze</button>
+</form>
+
+</body>
+</html>

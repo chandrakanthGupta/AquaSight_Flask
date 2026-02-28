@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Quality Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a> |
+    <a href="/guide">Water Quality Guide</a> |
+    <a href="/contaminants">Contaminants Info</a>
+    <a href="/about_water">About Water</a>
+</nav>
+<hr>
+
+<h1>Water Quality Levels</h1>
+
+<h3 style="color:green;">🟢 Safe (0–40%)</h3>
+<p>Water is within safe chemical limits. Suitable for drinking.</p>
+
+<h3 style="color:orange;">🟡 Moderate Risk (40–70%)</h3>
+<p>Some parameters exceed safe range. Filtration recommended.</p>
+
+<h3 style="color:red;">🔴 High Risk (70%+)</h3>
+<p>Unsafe water. Avoid consumption and contact authorities.</p>
+
+<h2>Important Parameters</h2>
+<ul>
+    <li><b>pH:</b> Ideal range 6.5 – 8.5</li>
+    <li><b>Turbidity:</b> Should be below 5 NTU</li>
+    <li><b>Solids (TDS):</b> High levels affect taste & safety</li>
+    <li><b>Organic Carbon:</b> High levels indicate contamination</li>
+</ul>
+
+</body>
+</html>
