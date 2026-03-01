@@ -1,5 +1,6 @@
 AquaSight AI
-__________________________________________________
+                
+________________________________________________
 Hybrid AI-Based Water Quality Detection System _by flask
 
 AquaSight AI is a full-stack web application that combines Machine Learning and a Water Quality Index (WQI) model to analyze drinking water safety.
@@ -57,3 +58,5 @@ Debug and solve real development issues
 Deploy production-ready applications
 
 👨‍💻 Developed as part of my hands-on AI learning journey.
+Name:- D.chandrakanth Gupta
+
